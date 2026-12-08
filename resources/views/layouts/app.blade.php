@@ -1,5 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@yield('title','LedgerOne')</title><link rel="stylesheet" href="/app.css"></head><body>
-<header><strong>LedgerOne</strong>@auth <span>{{ auth()->user()->company->name }}</span><nav>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@yield('title','LedgerOne')</title><link rel="stylesheet" href="{{ asset('app.css') }}"></head><body>
+<header><strong>LedgerOne</strong>
+@if(request()->getBaseUrl() === '/modules/accounting')<a href="/home">Back to Solent</a>@endif
+@auth <span>{{ auth()->user()->company->name }}</span><nav>
 <a href="{{ route('dashboard') }}">Dashboard</a>
 @if(auth()->user()->hasPermission('accounts.manage'))<a href="{{ route('accounts.index') }}">Accounts</a>@endif
 @if(auth()->user()->hasPermission('journals.view'))<a href="{{ route('journals.index') }}">Journals</a>@endif
@@ -16,4 +18,4 @@
 @if(auth()->user()->hasPermission('audit.view'))<a href="{{ route('audit.index') }}">Audit</a>@endif
 <form method="post" action="{{ route('logout') }}" class="inline">@csrf<button>Logout</button></form></nav>@endauth</header>
 <main>@if(session('ok'))<div class="ok">{{ session('ok') }}</div>@endif @if($errors->any())<div class="errors"><ul>@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul></div>@endif @yield('content')</main>
-<script src="/app.js" defer></script></body></html>
+<script src="{{ asset('app.js') }}" defer></script></body></html>
